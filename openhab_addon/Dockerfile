@@ -61,6 +61,7 @@ RUN apk update --no-cache && \
         unzip \
         wget \
         jq \
+        android-tools \
         zip && \
     chmod u+s /usr/sbin/arping && \
     rm -rf /var/cache/apk/*
