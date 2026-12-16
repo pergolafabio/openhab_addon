@@ -1,0 +1,7 @@
+configuration:
+  http_port:
+    name: HTTP Port
+    description: Port for the openHAB web UI and REST API over HTTP (default 8080).
+  https_port:
+    name: HTTPS Port
+    description: Port for the openHAB web UI and REST API over HTTPS (default 8443).

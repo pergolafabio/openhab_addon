@@ -1,7 +1,7 @@
 name: "OpenHAB"
 description: "OpenHAB empowering the smart home"
-version: "4.2.2.3"
-image: ghcr.io/fdebrus/openhab_addon
+version: "5.2.5"
+image: ghcr.io/pergolafabio/openhab_addon
 slug: "openhab"
 init: false
 usb: true
