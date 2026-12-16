@@ -85,9 +85,10 @@ initialize_volume() {
   volume="$1"
   source="$2"
 
-  if [ -z "$(ls -A "$volume")" ]; then
-    echo "Initializing empty volume ${volume} ..."
-    cp -av "${source}/." "${volume}/"
+  if [ ! -d "$volume" ] || [ -z "$(ls -A "$volume" 2>/dev/null)" ]; then
+    log "Initializing empty volume ${volume} ..."
+    mkdir -p "$volume"
+    cp -a "${source}/." "${volume}/"
   fi
 }
 
