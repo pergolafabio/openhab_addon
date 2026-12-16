@@ -6,7 +6,7 @@ ARG VCS_REF
 
 ENV \
     JAVA_VERSION="21" \
-    OPENHAB_VERSION="5.2.5" \
+    OPENHAB_VERSION="5.3.0.M6" \
     CRYPTO_POLICY="limited" \
     EXTRA_JAVA_OPTS="" \
     EXTRA_SHELL_OPTS="" \
