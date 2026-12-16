@@ -4,6 +4,10 @@ name: Deploy Docker image
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - "openhab_addon/config.yaml"
     tags:
       - "openhab-v*"
 
@@ -16,10 +20,17 @@ jobs:
     outputs:
       version: ${{ steps.extract_version.outputs.version }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
       - name: Extract version
         id: extract_version
         run: |
-          echo ${{ github.ref_name }} | sed -nr 's/openhab-v(.*)/version=\1/p' >> $GITHUB_OUTPUT
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            echo "${{ github.ref_name }}" | sed -nr 's/openhab-v(.*)/version=\1/p' >> $GITHUB_OUTPUT
+          else
+            VERSION=$(grep -E '^version:' openhab_addon/config.yaml | sed -E 's/^version:\s*"?([^"]+)"?/\1/' | tr -d '\r')
+            echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          fi
 
   docker-image_amd64:
     name: Docker image (amd64)
@@ -40,8 +51,7 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/openhab_addon
           # generate Docker tags based on the following events/attributes
           tags: |
-            # define match group
-            type=match,pattern=openhab-v(.*),group=1
+            type=raw,value=${{ needs.extract-version.outputs.version }}
           # Append architecture to generated tag
           # Disable latest tag
           flavor: |
@@ -97,8 +107,7 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/openhab_addon
           # generate Docker tags based on the following events/attributes
           tags: |
-            # define match group
-            type=match,pattern=openhab-v(.*),group=1
+            type=raw,value=${{ needs.extract-version.outputs.version }}
           # Append architecture to generated tag
           # Disable latest tag
           flavor: |
