@@ -42,7 +42,13 @@ run_command() {
         mv "$param1" "$param1.bak"
       fi
       echo "  Using default file $param1"
-      cp "$(echo "$param1" | sed "s:${OPENHAB_HOME}:${OPENHAB_HOME}/dist:g")" "$param1"
+      case "$param1" in
+        "${OPENHAB_USERDATA}"/*) default_file="${OPENHAB_HOME}/dist/userdata/${param1#${OPENHAB_USERDATA}/}" ;;
+        "${OPENHAB_CONF}"/*)     default_file="${OPENHAB_HOME}/dist/conf/${param1#${OPENHAB_CONF}/}" ;;
+        "${OPENHAB_HOME}"/*)     default_file="${OPENHAB_HOME}/dist/${param1#${OPENHAB_HOME}/}" ;;
+        *)                       default_file="$param1" ;;
+      esac
+      cp "$default_file" "$param1"
     ;;
     'DELETE')
       # We should be strict and specific here, i.e only delete one file.

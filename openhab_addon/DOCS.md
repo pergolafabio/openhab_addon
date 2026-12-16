@@ -1,6 +1,6 @@
 # Home Assistant App: openHAB
 
-This app runs **openHAB 5.2.5** (with **Java 21**) inside Home Assistant, including support for openHAB 5.x bindings such as **Home Assistant Bridge (`hassbridge`)**.
+This app runs **openHAB 5.3.0.M7** (with **Java 21**) inside Home Assistant, including support for openHAB 5.x bindings such as **Home Assistant Bridge (`hassbridge`)**.
 
 ## Configuration
 
@@ -25,6 +25,15 @@ Your openHAB configuration and userdata are stored in Home Assistant's `addon_co
 
 ## Using Home Assistant Bridge (`hassbridge`)
 
+### Via UI
 1. Open the openHAB UI (`http://<home-assistant-ip>:8080`).
-2. Go to **Settings → Things → + → Home Assistant Bridge**.
-3. Connect to your Home Assistant instance using a Long-Lived Access Token.
+2. Install **Home Assistant Bridge Binding** (`hassbridge`) under **Settings → Add-on Store → Bindings**.
+3. Go to **Settings → Things → + → Home Assistant Bridge** and connect using your Home Assistant IP/hostname, port `8123`, and a Long-Lived Access Token.
+
+### Via Text Files
+1. In `/config/conf/services/addons.cfg`, include `hassbridge` in `binding = ...`.
+2. Create `/config/conf/things/homeassistant.things`:
+   ```text
+   Bridge hassbridge:server:ha "Home Assistant Server" [ host="192.168.0.17", port=8123, token="YOUR_LONG_LIVED_ACCESS_TOKEN" ] {
+   }
+   ```

@@ -3,7 +3,7 @@
 ![Supports aarch64 Architecture][aarch64-shield]
 ![Supports amd64 Architecture][amd64-shield]
 
-An [openHAB](https://www.openhab.org/) (5.2.5 / Java 21) app for Home Assistant.
+An [openHAB](https://www.openhab.org/) (5.3.0.M7 / Java 21) app for Home Assistant.
 
 ## Installation
 
