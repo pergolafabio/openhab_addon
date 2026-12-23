@@ -1,6 +1,6 @@
 # Home Assistant App: openHAB
 
-This app runs **openHAB 5.3.0.M7** (with **Java 21**) inside Home Assistant, including support for openHAB 5.x bindings such as **Home Assistant Bridge (`hassbridge`)**.
+This app runs **openHAB 5.3.0** (with **Java 21**) inside Home Assistant, including support for openHAB 5.x bindings such as **Home Assistant Bridge (`hassbridge`)**.
 
 ## Configuration
 
